@@ -12,19 +12,6 @@ Python 3.9 이상이 필요합니다. PowerShell에서 앱 폴더로 이동해 �
 python server.py
 ```
 
-지역 지도 미리보기는 Leaflet과 OpenStreetMap 타일을 사용하며 지도 API 키가 필요하지 않습니다. 인터넷 연결 시 검색한 지역과 주변 음식점 마커를 지도에 표시합니다.
-
-공식 장소 검색 결과를 앱 안에 표시하려면 [네이버 개발자 센터 지역 검색 API](https://developers.naver.com/docs/serviceapi/search/local/local.md) 키를 설정하세요. 지도 미리보기에는 이 키가 필요하지 않습니다.
-
-```powershell
-$env:NAVER_CLIENT_ID = "발급받은 클라이언트 ID"
-$env:NAVER_CLIENT_SECRET = "발급받은 클라이언트 시크릿"
-python server.py
-```
-
-위치 기능과 외부 지도 타일·날씨 검색에는 인터넷 연결이 필요합니다. 음식점 검색은 대전 지역 검색 응답을 확인한 Overpass 미러를 먼저 사용하고, 실패하면 대체 서버를 짧은 제한 시간으로 순서대로 시도합니다. 모든 반경 검색의 쿼리 제한은 12초이며, 성공한 동일 검색은 5분간 캐시합니다. 이름이 등록된 음식점만 검색해 응답 크기를 줄이며, 검색 서버 혼잡이나 넓은 반경에서 시간 초과가 나면 반경을 줄여 다시 시도해 주세요.
-
-상단과 추천 카드의 음식 사진은 날씨에 따라 따뜻한 수프, 산뜻한 샐러드, 균형식 사진으로 바뀝니다. 사진은 Unsplash에서 제공하는 이미지이며 Unsplash License를 따릅니다. 사진은 앱의 `assets/food/` 폴더에 포함되어 있습니다.
 
 ## 사용 방법
 
