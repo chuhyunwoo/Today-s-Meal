@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlencode, urlparse
 from urllib.request import Request, urlopen
 
 
-HOST = "127.0.0.1"
+HOST = os.environ.get("HOST", "127.0.0.1")
 PORT = int(os.environ.get("PORT", "8080"))
 ROOT = Path(__file__).resolve().parent
 USER_AGENT = "AI-SmartMeal/1.0 (local restaurant search)"
@@ -93,6 +93,9 @@ class AppHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
         params = parse_qs(parsed.query)
+        if parsed.path == "/healthz":
+            self.send_json(200, {"status": "ok"})
+            return
         if parsed.path == "/api/naver/local":
             self.search_naver(params)
             return

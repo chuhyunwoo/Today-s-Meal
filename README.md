@@ -8,6 +8,12 @@ Python 3.9 이상이 필요합니다. PowerShell에서 앱 폴더로 이동해 �
 
 휴대폰 모형과 로딩 화면이 포함된 앱 미리보기는 `http://127.0.0.1:8080/mobile-preview.html`에서 볼 수 있습니다. 미리보기는 iPhone 18 기준 앱 화면 402 × 874 CSS 픽셀로 구성되어 있습니다.
 
+## 공개 배포 (Render 무료)
+
+저장소의 `render.yaml`을 사용해 Render 무료 웹 서비스로 배포할 수 있습니다. GitHub 저장소에 변경 사항을 먼저 푸시한 다음 [Render Blueprint 배포](https://render.com/deploy?repo=https://github.com/chuhyunwoo/Today-s-Meal)에서 GitHub 계정으로 로그인하고 `todays-meal` 웹 서비스를 생성하세요. 배포가 완료되면 Render가 제공하는 `https://<서비스이름>.onrender.com` 주소를 사용할 수 있습니다.
+
+무료 웹 서비스는 일정 시간 사용하지 않으면 절전 상태로 전환되어 다음 방문 때 다시 시작하는 데 시간이 걸릴 수 있습니다. 사용자 수면·건강 메모, 리뷰와 식사 사진은 계속 각 사용자의 브라우저에만 저장되며 앱 서버에 저장되지 않습니다. 네이버 장소 검색을 쓰려면 Render 서비스의 환경 변수에 `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`을 추가해야 합니다.
+
 ```powershell
 python server.py
 ```
