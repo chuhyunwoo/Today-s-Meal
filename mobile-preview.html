@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ed825d">
+    <title>오늘의 한 끼 - 모바일 앱 미리보기</title>
+    <style>
+      :root {
+        font-family: "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+        color: #242d26;
+        background: #f8ede7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow-x: hidden;
+        background:
+          radial-gradient(circle at 50% 18%, rgb(255 208 185 / 58%), transparent 24rem),
+          linear-gradient(145deg, #fffaf7 0%, #f6e5dc 100%);
+      }
+
+      .preview-page {
+        display: grid;
+        width: 100%;
+        min-height: 100vh;
+        place-items: center;
+        padding: 30px 24px;
+      }
+
+      .phone-stage {
+        position: relative;
+        width: 422px;
+        height: 894px;
+        flex: 0 0 auto;
+      }
+
+      .phone {
+        position: relative;
+        width: 422px;
+        height: 894px;
+        transform: none;
+        transform-origin: top left;
+        overflow: hidden;
+        border: 10px solid #282928;
+        border-radius: 48px;
+        background: #fff;
+        box-shadow:
+          0 34px 80px rgb(95 69 57 / 24%),
+          0 9px 24px rgb(95 69 57 / 12%);
+      }
+
+      .frame-size-label {
+        position: absolute;
+        z-index: 30;
+        top: -23px;
+        left: 0;
+        color: #9a7767;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      .phone::before {
+        content: "";
+        position: absolute;
+        z-index: 20;
+        top: 9px;
+        left: 50%;
+        width: 112px;
+        height: 30px;
+        border-radius: 20px;
+        background: #282928;
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+
+      .phone::after {
+        content: "";
+        position: absolute;
+        z-index: 21;
+        top: 17px;
+        left: calc(50% + 36px);
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #505c67;
+        box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%);
+        pointer-events: none;
+      }
+
+      .app-frame {
+        position: absolute;
+        inset: 10px;
+        width: 402px;
+        height: 874px;
+        border: 0;
+        background: #fff7f2;
+      }
+
+      .loading-screen {
+        position: absolute;
+        z-index: 15;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 29%, rgb(255 255 255 / 22%), transparent 13rem),
+          linear-gradient(145deg, #f59a78 0%, #ed825d 48%, #df6b4e 100%);
+        color: #fff;
+        transition: opacity 500ms ease, visibility 500ms ease;
+      }
+
+      .loading-screen.is-hidden {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .loading-content {
+        display: grid;
+        justify-items: center;
+        margin-top: -8px;
+        text-align: center;
+      }
+
+      .loading-logo {
+        width: 138px;
+        height: 138px;
+        object-fit: cover;
+        border: 8px solid rgb(255 255 255 / 92%);
+        border-radius: 38px;
+        background: #fff;
+        box-shadow:
+          0 18px 38px rgb(168 73 48 / 24%),
+          0 5px 14px rgb(168 73 48 / 14%);
+        animation: logo-in 750ms cubic-bezier(.2,.75,.25,1) both;
+      }
+
+      .loading-title {
+        margin: 22px 0 4px;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.07em;
+        text-shadow: 0 3px 12px rgb(168 73 48 / 18%);
+        animation: title-in 700ms 180ms cubic-bezier(.2,.75,.25,1) both;
+      }
+
+      .loading-subtitle {
+        margin: 0;
+        color: rgb(255 255 255 / 88%);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        animation: title-in 700ms 280ms cubic-bezier(.2,.75,.25,1) both;
+      }
+
+      .loading-progress {
+        position: relative;
+        width: 132px;
+        height: 4px;
+        margin-top: 32px;
+        overflow: hidden;
+        border-radius: 4px;
+        background: rgb(255 255 255 / 28%);
+        animation: title-in 700ms 360ms cubic-bezier(.2,.75,.25,1) both;
+      }
+
+      .loading-progress::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: #fff;
+        transform-origin: left;
+        animation: loading-progress 1800ms 220ms cubic-bezier(.45,.05,.55,.95) both;
+      }
+
+      @keyframes logo-in {
+        from { opacity: 0; transform: translateY(12px) scale(.92); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      @keyframes title-in {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes loading-progress {
+        from { transform: scaleX(.08); }
+        to { transform: scaleX(1); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .loading-logo,
+        .loading-title,
+        .loading-subtitle,
+        .loading-progress,
+        .loading-progress::after {
+          animation-duration: 1ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="preview-page" aria-label="모바일 앱 미리보기">
+      <div class="phone-stage" id="phone-stage">
+        <span class="frame-size-label">iPhone 18 · 화면 402 × 874 CSS px</span>
+        <section class="phone" id="phone" aria-label="아이폰 18 휴대폰 모형, 화면 402픽셀 × 874픽셀">
+          <iframe class="app-frame" src="/index.html" title="오늘의 한 끼 앱"></iframe>
+          <div class="loading-screen" id="loading-screen" role="status" aria-label="앱을 여는 중">
+            <div class="loading-content">
+              <img class="loading-logo" src="/assets/brand/meal-icon.png" alt="오늘의 한 끼 로고">
+              <h1 class="loading-title">오늘의 한 끼</h1>
+              <p class="loading-subtitle">오늘을 위한 좋은 한 끼를 준비 중이에요</p>
+              <div class="loading-progress" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      const loadingScreen = document.getElementById("loading-screen");
+      const phone = document.getElementById("phone");
+      const phoneStage = document.getElementById("phone-stage");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function fitPhoneFrame() {
+        const availableWidth = Math.max(320, window.innerWidth - 48);
+        const availableHeight = Math.max(520, window.innerHeight - 84);
+        const scale = Math.min(1, availableWidth / 422, availableHeight / 894);
+        phone.style.transform = `scale(${scale})`;
+        phoneStage.style.width = `${422 * scale}px`;
+        phoneStage.style.height = `${894 * scale}px`;
+      }
+
+      fitPhoneFrame();
+      window.addEventListener("resize", fitPhoneFrame);
+
+      window.addEventListener("load", () => {
+        window.setTimeout(() => {
+          loadingScreen.classList.add("is-hidden");
+        }, reduceMotion ? 300 : 2200);
+      });
+    </script>
+  </body>
+</html>

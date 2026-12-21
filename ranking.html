@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff7f2">
+    <title>음식점 TOP 10 | 오늘의 한 끼</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/ranking.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/index.html" aria-label="오늘의 한 끼 홈">
+          <span class="brand-mark" aria-hidden="true"><img src="/assets/brand/meal-icon.png" alt=""></span>
+          <span>오늘의 한 끼</span>
+        </a>
+        <nav class="site-nav" aria-label="주요 페이지">
+          <a href="/index.html">오늘의 추천</a>
+          <a href="/ranking.html" aria-current="page">음식 랭킹</a>
+          <a href="/diary.html">음식 기록</a>
+        </nav>
+        <span class="privacy-pill"><span aria-hidden="true">●</span> 내 기록은 이 기기에만</span>
+      </header>
+
+      <section class="page-heading" aria-labelledby="page-title">
+        <p class="section-kicker">MY LOCAL TOP 10</p>
+        <h1 id="page-title">주변 음식점 랭킹</h1>
+        <p>홈에서 마지막으로 검색한 주변 음식점을 내 별점과 오늘의 추천 점수로 정렬해요.</p>
+      </section>
+
+      <section class="card ranking-card" aria-labelledby="ranking-title">
+        <div class="ranking-toolbar">
+          <div>
+            <h2 id="ranking-title">TOP 10</h2>
+            <p id="ranking-context" class="muted-copy">최근 검색 결과를 불러오는 중이에요.</p>
+          </div>
+          <button id="ranking-refresh" class="secondary-button" type="button">새로고침</button>
+        </div>
+        <p class="ranking-disclaimer">
+          이 순위는 이 기기에 저장된 내 별점을 우선 반영하고, 동점은 오늘의 추천 점수와 거리로 정렬해요.
+          외부 서비스의 리뷰나 전체 지역의 인기 순위가 아닙니다.
+        </p>
+        <ol id="ranking-list" class="top10-list" aria-label="주변 음식점 상위 10곳" hidden></ol>
+        <div id="ranking-empty" class="empty-state" hidden>
+          <span class="empty-state-mark" aria-hidden="true">TOP</span>
+          <h3 id="ranking-empty-title">아직 검색 결과가 없어요</h3>
+          <p id="ranking-empty-copy">오늘의 추천 페이지에서 지역을 검색하면 주변 음식점 랭킹을 볼 수 있어요.</p>
+          <a class="primary-button" href="/index.html">주변 음식점 찾기</a>
+        </div>
+        <p id="ranking-status" class="page-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card ranking-card review-ranking-card" aria-labelledby="review-ranking-title">
+        <div class="ranking-toolbar">
+          <div>
+            <h2 id="review-ranking-title">리뷰순 TOP 10</h2>
+            <p id="review-ranking-context" class="muted-copy">내가 별점을 남긴 주변 음식점 순위예요.</p>
+          </div>
+        </div>
+        <p class="ranking-disclaimer">
+          현재 기기에 직접 작성한 별점·리뷰만 반영합니다. 별점이 같으면 추천 점수와 거리를 참고하며,
+          외부 서비스의 리뷰나 별점을 가져오지 않습니다.
+        </p>
+        <ol id="review-ranking-list" class="top10-list" aria-label="내 리뷰 기준 주변 음식점 TOP 10" hidden></ol>
+        <div id="review-ranking-empty" class="empty-state" hidden>
+          <span class="empty-state-mark" aria-hidden="true">★</span>
+          <h3 id="review-ranking-empty-title">아직 작성한 리뷰가 없어요</h3>
+          <p id="review-ranking-empty-copy">오늘의 추천에서 주변 음식점을 검색하고 별점이나 리뷰를 남겨보세요.</p>
+          <a class="primary-button" href="/index.html">음식점 검색하고 리뷰 남기기</a>
+        </div>
+        <p id="review-ranking-status" class="page-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </body>
+</html>

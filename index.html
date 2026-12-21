@@ -3,134 +3,221 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f5f2">
-    <meta name="description" content="브라우저에서 표정 변화를 기록하고 오늘의 흐름을 돌아보는 개인용 대시보드">
-    <title>오늘의 표정 노트</title>
+    <meta name="theme-color" content="#fff7f2">
+    <meta name="description" content="수면, 컨디션, 날씨와 주변 영업 중인 음식점을 바탕으로 오늘의 한 끼를 추천해요.">
+    <title>오늘의 한 끼 | 나를 위한 식사 추천</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
     <link rel="stylesheet" href="styles.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="오늘의 표정 노트 홈">
-          <span class="brand-mark" aria-hidden="true">✳</span>
-          <span>mood note</span>
+        <a class="brand" href="/index.html" aria-label="오늘의 한 끼 홈">
+          <span class="brand-mark" aria-hidden="true"><img src="/assets/brand/meal-icon.png" alt=""></span>
+          <span>오늘의 한 끼</span>
         </a>
-        <span class="privacy-pill"><span aria-hidden="true">●</span> 내 기기에만 저장돼요</span>
+        <nav class="site-nav" aria-label="주요 페이지">
+          <a href="/index.html" aria-current="page">오늘의 추천</a>
+          <a href="/ranking.html">음식 랭킹</a>
+          <a href="/diary.html">음식 기록</a>
+        </nav>
+        <span class="privacy-pill"><span aria-hidden="true">●</span> 내 기록은 이 기기에만</span>
       </header>
 
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">A LITTLE CHECK-IN WITH YOURSELF</p>
-        <h1 id="page-title">오늘의 표정 노트<span class="title-dot">.</span></h1>
-        <p class="intro-copy">표정을 가볍게 기록하고, 오늘의 순간들을 돌아봐요.</p>
-        <p class="today-date" id="today-date"></p>
+        <div class="intro-copy">
+          <p class="eyebrow">A LITTLE MEAL FOR A BETTER DAY</p>
+          <h1 id="page-title">오늘은 나에게<br><span>어떤 한 끼가 좋을까요?</span></h1>
+          <p class="intro-description">잠과 컨디션, 오늘의 날씨까지 살펴서 가까운 식사를 찾아드릴게요.</p>
+          <p class="today-date" id="today-date"></p>
+        </div>
+        <figure class="hero-illustration" aria-label="오늘 날씨 음식 추천">
+          <img
+            class="hero-food-image"
+            id="weather-food-hero"
+            src="/assets/food/balanced-meal.jpg"
+            alt="채소와 단백질을 곁들인 한 끼 사진"
+          >
+          <figcaption class="hero-food-caption" id="weather-food-caption">지역 검색 후 날씨별 메뉴</figcaption>
+          <a
+            class="hero-food-credit"
+            href="https://unsplash.com/license"
+            target="_blank"
+            rel="noopener noreferrer"
+          >사진: Unsplash</a>
+        </figure>
       </section>
 
-      <section class="dashboard" aria-label="오늘의 표정 기록 대시보드">
-        <article class="card camera-card">
-          <div class="card-heading">
-            <div>
-              <p class="section-kicker">LIVE CHECK-IN</p>
-              <h2>지금의 표정</h2>
-            </div>
-            <span class="live-indicator" id="camera-indicator">
-              <span class="indicator-dot"></span>
-              <span id="camera-state">카메라 꺼짐</span>
-            </span>
-          </div>
-
-          <div class="camera-frame" id="camera-frame">
-            <video id="camera" autoplay muted playsinline aria-label="내 카메라 미리보기"></video>
-            <div class="camera-placeholder" id="camera-placeholder">
-              <span class="camera-icon" aria-hidden="true">◉</span>
-              <strong>카메라를 켜고 오늘을 기록해 보세요</strong>
-              <span>표정 분석은 이 브라우저에서만 진행돼요.</span>
-            </div>
-            <div class="expression-badge" id="expression-badge" hidden>
-              <span id="expression-emoji" aria-hidden="true"></span>
-              <span id="expression-label"></span>
-              <span class="expression-confidence" id="expression-confidence"></span>
-            </div>
-          </div>
-
-          <p class="status-message" id="status-message" role="status" aria-live="polite">
-            AI 모델을 준비하고 있어요.
-          </p>
-          <div class="camera-actions">
-            <button class="button button-primary" id="camera-button" type="button" disabled>
-              카메라 시작하기
-            </button>
-            <button class="button button-secondary" id="check-in-button" type="button" disabled>
-              지금 기록하기
-            </button>
-          </div>
-          <p class="helper-copy">카메라를 켜면 3초마다 표정을 기록해요. 원할 때 언제든 멈출 수 있어요.</p>
-          <button class="text-button retry-button" id="retry-models-button" type="button" hidden>
-            모델 다시 불러오기
+      <section class="meal-picker" aria-label="추천받을 식사 선택">
+        <div>
+          <p class="section-kicker">PICK YOUR MEAL</p>
+          <h2>언제 먹을까요?</h2>
+        </div>
+        <div class="meal-tabs" role="group" aria-label="식사 시간">
+          <button class="meal-tab is-active" type="button" data-meal="breakfast" aria-pressed="true">
+            <span aria-hidden="true">🌤️</span><span>아침</span>
           </button>
-        </article>
+          <button class="meal-tab" type="button" data-meal="lunch" aria-pressed="false">
+            <span aria-hidden="true">☀️</span><span>점심</span>
+          </button>
+          <button class="meal-tab" type="button" data-meal="dinner" aria-pressed="false">
+            <span aria-hidden="true">🌙</span><span>저녁</span>
+          </button>
+        </div>
+      </section>
 
-        <article class="card summary-card">
-          <div class="card-heading">
-            <div>
-              <p class="section-kicker">TODAY, SO FAR</p>
-              <h2>오늘의 감정 날씨</h2>
+      <section class="dashboard" aria-label="오늘의 식사 정보">
+        <div class="left-column">
+          <article class="card checkin-card">
+            <div class="card-heading">
+              <div>
+                <p class="section-kicker">YOUR DAILY CHECK-IN</p>
+                <h2>오늘의 컨디션</h2>
+              </div>
+              <span class="heading-icon" aria-hidden="true">✍️</span>
             </div>
-            <span class="weather-icon" aria-hidden="true">☀</span>
+            <label class="field-label" for="sleep-hours">어젯밤 몇 시간 잤나요?</label>
+            <div class="sleep-input">
+              <input id="sleep-hours" type="number" min="0" max="24" step="0.5" inputmode="decimal" placeholder="예: 7.5">
+              <span>시간</span>
+            </div>
+            <label class="field-label notes-label" for="health-notes">요즘 신경 쓰이는 건강·영양 부분이 있나요?</label>
+            <textarea id="health-notes" rows="3" maxlength="240" placeholder="예: 속이 더부룩해요 / 혈당 관리가 필요해요 / 피부 트러블이 있어요"></textarea>
+            <div class="health-presets" role="group" aria-label="자주 찾는 건강 상태">
+              <button type="button" class="health-preset" data-health="피부 트러블이 자주 나요">피부 트러블</button>
+              <button type="button" class="health-preset" data-health="갑자기 졸리고 잠이 몰려요">졸림·잠 부족</button>
+              <button type="button" class="health-preset" data-health="신장이 좋지 않아 식단을 조절해야 해요">신장 건강</button>
+              <button type="button" class="health-preset" data-health="생리 기간이라 힘들고 빈혈이 걱정돼요">생리 기간</button>
+              <button type="button" class="health-preset" data-health="피로 회복이 필요해요">피로 회복</button>
+            </div>
+            <p class="field-hint">편하게 적어주세요. 입력한 내용은 추천에 참고하고 이 기기에만 저장해요.</p>
+            <aside class="health-guidance" id="health-guidance" aria-live="polite">
+              <p class="health-guidance-title"><span aria-hidden="true">💡</span> 건강 메모에 맞는 음식 참고</p>
+              <p class="health-guidance-text" id="health-guidance-text">수면 시간과 건강 메모를 입력하면 필요한 영양소와 좋은 식품 예시를 추천해 드려요.</p>
+              <div class="health-guidance-chips" id="health-guidance-chips" aria-label="추천 영양소"></div>
+              <p class="health-guidance-disclaimer">일반적인 식사 참고 예시예요. 질환·알레르기·복용 약이 있다면 의료진의 안내를 우선해 주세요.</p>
+            </aside>
+          </article>
+
+          <article class="card weather-card">
+            <div class="card-heading">
+              <div>
+                <p class="section-kicker">TODAY OUTSIDE</p>
+                <h2>오늘의 날씨</h2>
+              </div>
+              <span class="weather-icon" id="weather-icon" aria-hidden="true">⛅</span>
+            </div>
+            <div class="weather-info">
+              <strong class="temperature" id="temperature">--<small>°</small></strong>
+              <div>
+                <p class="weather-condition" id="weather-condition">지역을 찾으면 날씨를 알려드려요</p>
+                <p class="weather-location" id="weather-location">현재 위치 미사용</p>
+              </div>
+            </div>
+            <p class="weather-note" id="weather-note">날씨도 메뉴 추천에 반영할게요.</p>
+          </article>
+        </div>
+
+        <section class="card recommendations-card" aria-labelledby="recommendations-title">
+          <div class="card-heading recommendations-heading">
+            <div>
+              <p class="section-kicker">MADE FOR YOUR DAY</p>
+              <h2 id="recommendations-title">오늘의 추천</h2>
+            </div>
+            <span class="open-badge"><span aria-hidden="true"></span> 주변 검색 전</span>
           </div>
 
-          <div class="summary-copy" id="summary-copy">
-            <span class="summary-emoji" id="summary-emoji" aria-hidden="true">☁️</span>
+          <div class="recommendation-intro" id="recommendation-intro">
+            <img
+              class="recommendation-photo"
+              id="recommendation-food-image"
+              src="/assets/food/balanced-meal.jpg"
+              alt="채소와 단백질을 곁들인 한 끼 사진"
+            >
             <div>
-              <p class="summary-title" id="summary-title">아직 기록이 없어요</p>
-              <p class="summary-description" id="summary-description">카메라를 켜거나 지금 표정을 기록해 보세요.</p>
+              <p class="recommendation-title">내 주변의 한 끼를 찾아볼까요?</p>
+              <p class="recommendation-description">현재 위치를 쓰거나 원하는 동네를 입력해 가까운 음식점을 찾아요.</p>
             </div>
           </div>
-
-          <div class="stat-row">
+          <div class="reason-chips" id="reason-chips" aria-label="추천 기준"></div>
+          <button class="button button-primary location-button" id="find-button" type="button">
+            <span aria-hidden="true">⌖</span> 내 주변 음식점 찾기
+          </button>
+          <div class="radius-control">
             <div>
-              <span class="stat-label">오늘의 기록</span>
-              <strong class="stat-value"><span id="record-count">0</span><small>회</small></strong>
+              <label class="field-label" for="search-radius">검색 반경</label>
+              <p class="field-hint">작은 반경일수록 더 빠르게 검색돼요.</p>
             </div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div>
-              <span class="stat-label">가장 많이 관찰된 표정</span>
-              <strong class="stat-value" id="dominant-emotion">—</strong>
-            </div>
+            <select id="search-radius" aria-label="음식점 검색 반경">
+              <option value="0.5">500m</option>
+              <option value="1">1km</option>
+              <option value="3" selected>3km</option>
+              <option value="5">5km</option>
+              <option value="10">10km</option>
+            </select>
           </div>
-
-          <div class="chart-section">
-            <div class="chart-heading">
-              <h3>표정 기록</h3>
-              <span id="chart-caption">기록이 쌓이면 여기에 보여요</span>
+          <section class="category-filter" aria-labelledby="category-filter-title">
+            <h3 class="field-label" id="category-filter-title">음식 종류 · 여러 개 선택</h3>
+            <div class="category-options" id="restaurant-categories" role="group" aria-label="검색할 음식 카테고리">
+              <label class="category-option"><input type="checkbox" name="restaurant-category" value="korean" checked> 한식</label>
+              <label class="category-option"><input type="checkbox" name="restaurant-category" value="japanese" checked> 일식</label>
+              <label class="category-option"><input type="checkbox" name="restaurant-category" value="chinese" checked> 중식</label>
+              <label class="category-option"><input type="checkbox" name="restaurant-category" value="western" checked> 양식</label>
+              <label class="category-option"><input type="checkbox" name="restaurant-category" value="quick" checked> 분식·패스트푸드</label>
+              <label class="category-option"><input type="checkbox" name="restaurant-category" value="cafe" checked> 카페·디저트</label>
+              <label class="category-option"><input type="checkbox" name="restaurant-category" value="other" checked> 기타</label>
             </div>
-            <div class="emotion-list" id="emotion-list">
-              <p class="empty-chart">아직 표시할 기록이 없어요.</p>
+            <p class="field-hint">카테고리별 순위는 이 기기에 직접 남긴 별점이 높은 순으로 정렬해요. 리뷰는 외부로 전송되지 않아요.</p>
+          </section>
+          <div class="location-divider"><span>또는 지역을 직접 입력</span></div>
+          <div class="region-search">
+            <label class="field-label" for="region-query">도시 · 구 · 동</label>
+            <div class="region-input-row">
+              <input id="region-query" type="search" maxlength="100" autocomplete="off" placeholder="예: 서울 강남구 역삼동">
+              <button class="button button-secondary" id="region-search-button" type="button">지역 검색</button>
             </div>
+            <select id="region-results" aria-label="검색된 지역 선택" hidden></select>
+            <div class="quick-regions" role="group" aria-label="대전광역시 빠른 지역 선택">
+              <span>대전 빠른 선택</span>
+              <button type="button" class="quick-region-button" data-region-query="대전광역시">대전</button>
+              <button type="button" class="quick-region-button" data-region-query="대전광역시 동구">동구</button>
+              <button type="button" class="quick-region-button" data-region-query="대전광역시 중구">중구</button>
+              <button type="button" class="quick-region-button" data-region-query="대전광역시 서구">서구</button>
+              <button type="button" class="quick-region-button" data-region-query="대전광역시 유성구">유성구</button>
+              <button type="button" class="quick-region-button" data-region-query="대전광역시 대덕구">대덕구</button>
+            </div>
+            <p class="field-hint">검색한 지역명은 지도 위치 검색에 전달돼요. 여러 결과가 나오면 다른 지역도 선택할 수 있어요.</p>
           </div>
-          <p class="disclaimer">
-            표정 분석 결과는 감정을 확정하거나 진단하지 않아요. 실제 기분과 다를 수 있으니 가벼운 참고용으로만 봐주세요.
+          <section class="map-panel" aria-label="선택 위치 지도">
+            <div class="map-heading">
+              <span class="field-label">지역 지도 미리보기</span>
+            </div>
+            <p class="map-placeholder" id="map-placeholder">현재 위치를 가져오거나 지역을 검색하면 지도에 표시돼요.</p>
+            <div
+              class="location-map"
+              id="location-map"
+              role="application"
+              aria-label="선택한 지역 지도 미리보기"
+              hidden
+            ></div>
+          </section>
+          <p class="status-message" id="status-message" role="status" aria-live="polite">
+            현재 위치를 쓰거나 원하는 지역을 직접 입력해 주세요.
           </p>
-        </article>
-
-        <article class="card timeline-card">
-          <div class="card-heading timeline-heading">
-            <div>
-              <p class="section-kicker">LITTLE MOMENTS</p>
-              <h2>시간별 기록</h2>
-            </div>
-            <button class="text-button" id="clear-button" type="button" disabled>오늘 기록 지우기</button>
-          </div>
-          <div class="timeline-list" id="timeline-list">
-            <p class="empty-timeline">표정을 기록하면 시간대별 흐름이 여기에 쌓여요.</p>
-          </div>
-        </article>
+          <ul class="restaurant-list" id="restaurant-list" aria-label="주변 음식점 추천"></ul>
+          <p class="source-note" id="source-note">주변 장소 정보: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> 및 장소 검색 결과. 영업시간은 등록된 정보가 없으면 확인 필요로 표시해요.</p>
+        </section>
       </section>
 
       <footer class="footer">
-        <span>오늘의 기록은 이 브라우저의 기기에만 저장돼요.</span>
-        <span>나를 알아가는 작은 순간들</span>
+        <p>식습관을 돌아보는 참고용 추천이에요. 건강 상태를 진단하거나 치료하지 않아요.</p>
+        <p>건강 정보는 의료 진단을 대체하지 않으며, 증상이 반복되거나 심하면 전문 의료진과 상담하세요. 참고 자료: <a href="https://www.nhs.uk/conditions/acne/" target="_blank" rel="noopener noreferrer">NHS 여드름 안내</a>, <a href="https://www.kidney.org/nutrition" target="_blank" rel="noopener noreferrer">NKF 신장 영양 안내</a>, <a href="https://www.sleepfoundation.org/nutrition" target="_blank" rel="noopener noreferrer">Sleep Foundation 영양과 수면</a></p>
+        <p>지역 검색어와 위치는 OpenStreetMap 및 장소 검색·지도 서비스로 전달되고, 날씨 좌표는 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>로 전달돼요. 건강 메모는 외부로 전송되지 않아요.</p>
       </footer>
     </main>
   </body>
